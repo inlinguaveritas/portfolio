@@ -1,0 +1,1136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Портфолио: AI-автоматизация контента и локализации, LLM и RAG, 8 лет в HEALBE">
+<title>Артём Швыряев</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;750&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a technical manual for one career. Wide measure, a narrow margin column for labels, locale codes and page tabs borrowed from the NEEM booklet. */
+:root{
+  --paper:#F2F5F6; --surface:#FFFFFF; --ink:#0F2230; --muted:#566874; --line:#D2DBE0;
+  --accent:#1D6A88; --accent-soft:#E1EEF3; --signal:#C98F0A; --sev1:#C2412D;
+  --display:"Geologica","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Code",Consolas,monospace;
+  --wrap:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0B1820; --surface:#11232F; --ink:#E4EDF1; --muted:#93A7B3; --line:#24394A;
+  --accent:#72BAD6; --accent-soft:#163445; --signal:#E8B83A; --sev1:#F07A63; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0B1820; --surface:#11232F; --ink:#E4EDF1; --muted:#93A7B3; --line:#24394A;
+  --accent:#72BAD6; --accent-soft:#163445; --signal:#E8B83A; --sev1:#F07A63; color-scheme:dark}
+
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:var(--wrap);margin:0 auto}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+p{margin:0}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}
+.label{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+img{display:block;max-width:100%;height:auto}
+
+/* top bar */
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+.top .name{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:820px){
+  .top{flex-wrap:wrap;gap:10px;padding-block:16px 12px}
+  .top nav{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:16px;padding-bottom:4px;scrollbar-width:none}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{white-space:nowrap}
+}
+
+/* sections share a two-column grid: margin label + content */
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px 48px;padding-block:64px;border-bottom:1px solid var(--line)}
+.sec>.side{padding-top:6px}
+@media (max-width:820px){.sec{grid-template-columns:minmax(0,1fr);gap:16px;padding-block:44px}}
+
+/* hero */
+.hero{padding-block:72px 56px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;align-items:end;border-bottom:1px solid var(--line)}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);padding-block:44px 40px}}
+.hero .kicker{margin-bottom:22px}
+.hero h1{font-size:clamp(2rem,4.3vw,3.5rem);line-height:1.08;font-weight:750}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-top:24px;max-width:60ch;color:var(--muted);font-size:1.08rem}
+.hero .lead strong{color:var(--ink);font-weight:500}
+
+/* the string record: one real row from the NEEM manual table */
+.record{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.record header{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--accent-soft)}
+.record header .mono{color:var(--accent)}
+.record .row{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.9rem;line-height:1.5}
+.record .row:last-of-type{border-bottom:0}
+.record .row .mono{color:var(--muted);padding-top:2px}
+.record .row.zh p{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",var(--body)}
+.record footer{padding:10px 16px;border-top:1px dashed var(--line);color:var(--muted);font-size:.8rem}
+
+/* numbers */
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.stat{padding:26px 18px 26px 0;display:flex;flex-direction:column;gap:6px}
+.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}
+.stat b{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.86rem;line-height:1.35}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat:nth-child(4){border-left:0;padding-left:0}.stat:nth-child(n+4){border-top:1px solid var(--line)}}
+@media (max-width:480px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-left:0!important;padding-left:0!important;border-top:1px solid var(--line)}.stat:nth-child(odd){padding-right:12px}.stat:nth-child(even){padding-left:12px!important;border-left:1px solid var(--line)!important}.stat:nth-child(-n+2){border-top:0}}
+
+/* ladder */
+.sec h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.15;font-weight:600;max-width:24ch}
+.intro{margin-top:14px;max-width:62ch;color:var(--muted)}
+.ladder{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0}
+.step{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step .yr{font-family:var(--mono);font-size:.86rem;color:var(--muted);padding-top:4px;font-variant-numeric:tabular-nums}
+.step h3{font-size:1.25rem;font-weight:600;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.step h3 .arrow{color:var(--accent);font-weight:400}
+.step .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:14px}
+.step .cols div{min-width:0}
+.step .cols .label{display:block;margin-bottom:6px}
+.step .cols p{font-size:.95rem;line-height:1.55}
+.step.now h3{color:var(--accent)}
+@media (max-width:820px){.step{grid-template-columns:minmax(0,1fr)}.step .cols{grid-template-columns:minmax(0,1fr);gap:12px}}
+
+/* cases */
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+@media (max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cases{grid-template-columns:minmax(0,1fr)}}
+.case{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.case h3{font-size:1.12rem;font-weight:600}
+.case p{color:var(--muted);font-size:.92rem;line-height:1.5}
+.case .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.chip{font-family:var(--mono);font-size:.7rem;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.case.open{border-color:var(--accent)}
+.case.open .go{color:var(--accent);font-weight:500;font-size:.92rem}
+.case.open:hover{background:var(--accent-soft)}
+.case.soon{background:transparent}
+.case.soon .state{color:var(--signal)}
+.case.feature{flex-direction:column-reverse;gap:0;padding:0;overflow:hidden}
+.case.feature .txt{display:flex;flex-direction:column;gap:10px;padding:20px;min-width:0;flex:1}
+.case.feature .pic{background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px}
+
+/* looking for */
+.seek{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:24px;padding:0;list-style:none}
+.seek li{padding:14px 0;border-top:1px solid var(--line)}
+.seek li b{display:block;font-weight:600}
+.seek li span{color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.seek{grid-template-columns:minmax(0,1fr)}}
+.foot{padding-block:40px 56px;display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.foot .who{margin-top:6px;font-family:var(--display);font-weight:600;font-size:1.1rem}
+.contact-list{display:flex;gap:12px;flex-wrap:wrap}
+.contact{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+a.contact:hover{border-color:var(--accent)}
+.contact .val{font-size:1rem;font-weight:500;overflow-wrap:anywhere}
+.mailrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sel{user-select:all}
+.copy{font:500 .8rem var(--body);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:999px;padding:3px 10px;cursor:pointer}
+.copy:hover{background:var(--accent-soft)}
+
+/* ---------- case view ---------- */
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--muted);text-decoration:none;font-size:.92rem;margin-top:28px}
+.back:hover{color:var(--ink)}
+.chero{padding-block:36px 48px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:start}
+@media (max-width:900px){.chero{grid-template-columns:minmax(0,1fr)}}
+.chero h1{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1.1;font-weight:750;margin-top:16px}
+.chero .lead{margin-top:20px;color:var(--muted);max-width:60ch;font-size:1.05rem}
+.facts{display:grid;gap:0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-size:.93rem}
+.facts div:first-child{border-top:0}
+.facts dt{color:var(--muted)} .facts dd{margin:0}
+.cover{margin-top:40px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#FFFFFF}
+.cover figcaption,.shot figcaption{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;font-size:.84rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line)}
+.pg{font-family:var(--mono);font-size:.72rem;border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+
+.did{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:0}
+.did li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:8px 32px;padding:18px 0;border-top:1px solid var(--line)}
+.did li:last-child{border-bottom:1px solid var(--line)}
+.did b{font-weight:600}
+.did span{color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.did li{grid-template-columns:minmax(0,1fr)}}
+
+.decision{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;padding:32px 0;border-top:1px solid var(--line);align-items:start}
+.decision:last-child{border-bottom:1px solid var(--line)}
+.decision h3{font-size:1.2rem;font-weight:600}
+.decision p{margin-top:10px;color:var(--muted);max-width:56ch}
+.decision blockquote{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--accent);background:var(--surface);border-radius:0 10px 10px 0;font-size:.95rem;line-height:1.55}
+.decision .phone{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#FFFFFF;max-width:260px}
+@media (max-width:720px){.decision{grid-template-columns:minmax(0,1fr)}.decision .phone{max-width:220px}}
+
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.gallery .shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFFFF}
+.gallery .wide{grid-column:span 2}
+.gallery .tall{grid-row:span 2}
+.gallery .tall img{height:100%;object-fit:cover;object-position:top}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.gallery{grid-template-columns:minmax(0,1fr)}.gallery .wide{grid-column:auto}.gallery .tall{grid-row:auto}}
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.phones figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.phones img{border-radius:18px;border:1px solid var(--line);background:#FFFFFF}
+.phones figcaption{font-size:.82rem;color:var(--muted)}
+@media (max-width:720px){.phones{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.result{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.result div{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.result b{font-family:var(--display);font-size:1.7rem;font-weight:600;display:block;font-variant-numeric:tabular-nums}
+.result span{color:var(--muted);font-size:.9rem}
+@media (max-width:720px){.result{grid-template-columns:minmax(0,1fr)}}
+.note{margin-top:20px;color:var(--muted);font-size:.9rem;max-width:70ch}
+
+/* pipeline case */
+.diagram{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:720px;height:auto}
+.diagram .n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.2}
+.diagram .n.ai rect{stroke:var(--accent);stroke-width:1.6}
+.diagram .n.code rect{stroke:var(--signal);stroke-width:1.6}
+.diagram .n.out rect{fill:var(--accent-soft);stroke:var(--accent)}
+.diagram .t{fill:var(--ink);font:600 14px var(--display)}
+.diagram .s{fill:var(--muted);font:400 12px var(--body)}
+.diagram .a{stroke:var(--muted);stroke-width:1.4;fill:none}
+.diagram .r{stroke:var(--signal);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.diagram .ah{fill:var(--muted)} .diagram .rh{fill:var(--signal)}
+.diagram .rl{fill:var(--signal);font:500 12px var(--body)}
+.diagram .log rect{fill:none;stroke:var(--line);stroke-dasharray:3 3}
+.diagram figcaption{padding:10px 14px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:24px}
+.rules div{padding:18px 0;border-top:1px solid var(--line);min-width:0}
+.rules b{display:block;font-weight:600;margin-bottom:6px}
+.rules p{color:var(--muted);font-size:.95rem}
+@media (max-width:720px){.rules{grid-template-columns:minmax(0,1fr)}}
+.tbl{margin-top:24px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tbl table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:420px}
+.tbl th,.tbl td{text-align:left;padding:11px 16px;border-top:1px solid var(--line)}
+.tbl thead th{border-top:0;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:500}
+.tbl td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl td.better{color:var(--accent);font-weight:600}
+.story{list-style:none;padding:0;margin:24px 0 0}
+.story li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.story li:last-child{border-bottom:1px solid var(--line)}
+.story time{font-family:var(--mono);font-size:.82rem;color:var(--muted);padding-top:3px}
+.story p{font-size:.96rem}
+@media (max-width:560px){.story li{grid-template-columns:minmax(0,1fr)}}
+
+/* audit case */
+.report{margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
+.report .rh{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.report .rh b{font-family:var(--display);font-weight:600}
+.report .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.report .kpis div{padding:18px;display:flex;flex-direction:column;gap:4px}
+.report .kpis div+div{border-left:1px solid var(--line)}
+.report .kpis b{font-family:var(--display);font-size:1.9rem;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.report .kpis span{color:var(--muted);font-size:.85rem}
+@media (max-width:640px){.report .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.report .kpis div:nth-child(3){border-left:0}.report .kpis div:nth-child(n+3){border-top:1px solid var(--line)}}
+.sev{padding:16px 18px;border-top:1px solid var(--line)}
+.sev .bar{display:flex;height:12px;border-radius:999px;overflow:hidden;margin-top:10px;gap:2px}
+.sev .bar i{display:block}
+.sev .c1{background:var(--sev1)} .sev .c2{background:var(--signal)} .sev .c3{background:var(--accent)} .sev .c4{background:var(--line)}
+.sev .legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:.84rem;color:var(--muted)}
+.sev .legend span{display:inline-flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}
+.sev .legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.finds{display:grid;gap:12px;margin-top:24px}
+.find{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px 18px;display:grid;gap:8px;min-width:0}
+.find .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.find .src{font-family:var(--mono);font-size:.7rem;padding:2px 8px;border-radius:999px;border:1px solid currentColor}
+.find .src.code{color:var(--signal)} .find .src.agent{color:var(--accent)}
+.find .lvl{font-size:.82rem;color:var(--muted)}
+.find q{display:block;font-size:.96rem;padding:8px 12px;border-left:3px solid var(--sev1);background:var(--paper);border-radius:0 8px 8px 0;quotes:"«" "»"}
+.find p{color:var(--muted);font-size:.93rem}
+
+/* manuals case */
+.devices{list-style:none;padding:0;margin:28px 0 0}
+.device{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 32px;padding:28px 0;border-top:1px solid var(--line)}
+.device:last-child{border-bottom:1px solid var(--line)}
+.device .when{display:flex;flex-direction:column;gap:6px}
+.device .when b{font-family:var(--display);font-size:1.25rem;font-weight:600}
+.device .when span{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.device p{max-width:62ch}
+.device .langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.device .pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.device .pics figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#FFFFFF}
+.device .pics figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.device .pics .full{grid-column:1/-1}
+@media (max-width:720px){.device{grid-template-columns:minmax(0,1fr)}.device .pics{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;counter-reset:s;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.steps li{counter-increment:s;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:6px;min-width:0}
+.steps li::before{content:counter(s);font-family:var(--mono);font-size:.75rem;color:var(--accent);border:1px solid var(--accent);border-radius:999px;width:24px;height:24px;display:grid;place-items:center}
+.steps b{font-weight:600}
+.steps span{color:var(--muted);font-size:.92rem}
+@media (max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* app case */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:24px}
+.flow .node{flex:1 1 150px;min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;gap:4px}
+.flow .node b{font-weight:600}
+.flow .node span{color:var(--muted);font-size:.88rem;line-height:1.45}
+.flow .arr{align-self:center;color:var(--accent);font-family:var(--mono)}
+@media (max-width:720px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg);align-self:flex-start;margin-left:20px}}
+
+/* site case */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.trio figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#FFFFFF}
+.trio figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:space-between}
+@media (max-width:720px){.trio{grid-template-columns:minmax(0,1fr)}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:start;margin-top:24px}
+.split figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.split figcaption{padding:8px 12px;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:720px){.split{grid-template-columns:minmax(0,1fr)}.split figure{max-width:260px}}
+
+@media (prefers-reduced-motion:no-preference){
+  [data-view]{animation:in .35s ease both}
+  @keyframes in{from{opacity:.001;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="name" href="#">Артём Швыряев</a>
+    <nav aria-label="Разделы">
+      <a href="#path">Путь</a>
+      <a href="#cases">Кейсы</a>
+      <a href="#pipeline">Конвейер</a>
+      <a href="#audit">Аудит</a>
+      <a href="#manuals">Инструкции</a>
+      <a href="#app">Приложение</a>
+      <a href="#site">Сайт</a>
+      <a href="#contacts">Контакты</a>
+      <a href="#neem">NEEM</a>
+      <a href="#seek">Что ищу</a>
+    </nav>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <main data-view="home">
+    <section class="hero">
+      <div>
+        <p class="label kicker">Контент, локализация и AI-системы для них · 2018–2026</p>
+        <h1>Восемь лет превращал текстовый хаос компании в&nbsp;систему, на которой она <em>запускает три продукта в&nbsp;год</em></h1>
+        <p class="lead">Начинал с исправления строк в приложении на пяти языках. Сейчас правила компании исполняют модели: пишут, проверяют по документации и не придумывают фактов. <strong>Запуски — работа команды. Моя часть в том, чтобы продукт на любом языке и в любой точке контакта говорил одно и то же и без ошибок.</strong></p>
+      </div>
+      <figure class="record" aria-label="Строка из таблицы перевода инструкции NEEM" style="margin:0">
+        <header><span class="mono">NEEM · user manual</span><span class="mono">Предупреждение · стр. 1</span></header>
+        <div class="row"><span class="mono">ru_RU</span><p>Стимулятор Healbe Neem не является медицинским изделием, не является средством профилактики, диагностики и лечения.</p></div>
+        <div class="row"><span class="mono">en_US</span><p>The HEALBE NEEM stimulator is not a medical device and is not intended for prevention, diagnosis, or treatment.</p></div>
+        <div class="row zh"><span class="mono">zh_CN</span><p lang="zh-CN">HEALBE NEEM刺激器不是医疗器械，不用于疾病的预防、诊断或治疗。</p></div>
+        <footer>Строка 8 из 364 в таблице перевода инструкции. У каждой строки есть тип и страница.</footer>
+      </figure>
+    </section>
+
+    <section class="stats" aria-label="Коротко в цифрах">
+      <div class="stat"><b>8 лет</b><span>в HEALBE, носимые устройства и приложение для здоровья</span></div>
+      <div class="stat"><b>2 038</b><span>моих задач в Jira, 44 проекта</span></div>
+      <div class="stat"><b>5</b><span>языков: RU, EN, JA, zh-CN, zh-TW</span></div>
+      <div class="stat"><b>4</b><span>инструкции к устройствам с нуля и вся упаковка</span></div>
+      <div class="stat"><b>56</b><span>версий редполитики: правила для людей и моделей</span></div>
+      <div class="stat"><b>3</b><span>продукта за год: GoBe U, Scale, NEEM</span></div>
+    </section>
+
+    <section class="sec" id="path">
+      <div class="side"><p class="label">Путь</p></div>
+      <div>
+        <h2>Каждый этап снимал то, что тормозило следующий</h2>
+        <p class="intro">Тысячи задач складываются в одну линию. Ошибки в строках потребовали стандартов, стандарты потребовали процесса, процесс потребовал единого источника правил, а единый источник правил стал основой для AI.</p>
+        <ol class="ladder">
+          <li class="step">
+            <span class="yr">2018–2019</span>
+            <div>
+              <h3>Ошибки <span class="arrow">→</span> стандарты</h3>
+              <div class="cols">
+                <div><span class="label">Было</span><p>Обрезанные и нелокализуемые строки в приложении на пяти языках. Ошибки находили после релиза.</p></div>
+                <div><span class="label">Сделал</span><p>Стайлгайд локализации, глоссарий, чек-лист приёмки макетов. Локализация вышла за пределы приложения: сайт, маркетплейсы, упаковка, инструкции.</p></div>
+                <div><span class="label">Дало</span><p>Ошибки ловятся в макете, до разработки. Единое написание названий продуктов на всех рынках.</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="yr">2020–2021</span>
+            <div>
+              <h3>Стандарты <span class="arrow">→</span> правила и голос</h3>
+              <div class="cols">
+                <div><span class="label">Было</span><p>Каждый автор и переводчик писал по-своему. Обещания продукта никто не сверял с наукой.</p></div>
+                <div><span class="label">Сделал</span><p>Отдельный проект текстов продукта. Редполитика с марта 2021 года. С медиками и R&amp;D зафиксировал, чего устройству нельзя обещать.</p></div>
+                <div><span class="label">Дало</span><p>94% строк новой версии Android закрыто готовыми переводами из iOS, без нового перевода.</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="yr">2022–2023</span>
+            <div>
+              <h3>Правила <span class="arrow">→</span> процесс</h3>
+              <div class="cols">
+                <div><span class="label">Было</span><p>Тексты рождались в разных отделах, без сроков и ответственных. Три рынка требовали своего.</p></div>
+                <div><span class="label">Сделал</span><p>Все тексты компании пошли через один контент-процесс: заморозка исходника, восемь этапов до продакшна, шкала критичности правок.</p></div>
+                <div><span class="label">Дало</span><p>Сезонные кампании для США, России и Японии одновременно. Пик — 358 задач за год.</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="step">
+            <span class="yr">2024–2026</span>
+            <div>
+              <h3>Процесс <span class="arrow">→</span> три продукта за год</h3>
+              <div class="cols">
+                <div><span class="label">Было</span><p>Компания выходила из одного продукта в экосистему устройств.</p></div>
+                <div><span class="label">Сделал</span><p>Тексты и локализация запусков GoBe U, весов Scale и NEEM, около 150 задач. Инструкции с нуля, вся упаковка, экосистема в приложении на пяти языках. Материалы к релизам часов SHARP с технологией HEALBE FLOW.</p></div>
+                <div><span class="label">Дало</span><p>Три запуска примерно за год, и на каждом носителе продукт описан одинаково.</p></div>
+              </div>
+            </div>
+          </li>
+          <li class="step now">
+            <span class="yr">2026</span>
+            <div>
+              <h3>Процесс <span class="arrow">→</span> исполняемые правила</h3>
+              <div class="cols">
+                <div><span class="label">Было</span><p>Правила жили в документе. Сверка 11 статей с продуктовыми спецификациями занимала 40–60 часов.</p></div>
+                <div><span class="label">Сделал</span><p>Систему, где одна модель пишет, другая проверяет по редполитике, а всё, что можно посчитать, проверяет код. Плюс поиск по знаниям компании.</p></div>
+                <div><span class="label">Дало</span><p>Проверка за 2 часа. Аудит 63 новостей за $2,15. Статья по R&amp;D-публикации за $0,3 вместо $100–150.</p></div>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="cases">
+      <div class="side"><p class="label">Кейсы</p></div>
+      <div>
+        <h2>Что можно открыть и посмотреть</h2>
+        <div class="cases">
+          <a class="case open feature" href="#neem">
+            <div class="txt">
+              <p class="label">2025–2026 · устройство</p>
+              <h3>NEEM: все тексты нового устройства</h3>
+              <p>Инструкция с нуля на трёх языках, коробка, лист быстрого старта, экраны приложения. От руководства инженеров до экрана ошибки.</p>
+              <div class="tags"><span class="chip">ru_RU</span><span class="chip">en_US</span><span class="chip">zh_CN</span></div>
+              <span class="go">Открыть кейс →</span>
+            </div>
+            <div class="pic"><img src="img/neem/manual-01.jpg" alt="Обложка инструкции NEEM" loading="lazy"></div>
+          </a>
+          <a class="case open" href="#pipeline">
+            <p class="label">2026 · AI-система</p>
+            <h3>Конвейер «пишет — проверяет»</h3>
+            <p>Статья по R&amp;D-публикации за $0,3 и 15 секунд. Одна модель пишет, другая проверяет по редполитике, код проверяет всё, что можно посчитать.</p>
+            <div class="tags"><span class="chip">LLM</span><span class="chip">RAG</span><span class="chip">eval</span></div>
+            <span class="go">Открыть кейс →</span>
+          </a>
+          <a class="case open" href="#audit">
+            <p class="label">2026 · AI-система</p>
+            <h3>Аудит контента сайта</h3>
+            <p>63 новости за пять лет сверены с редполитикой и продуктовой документацией за $2,15. Каждая находка с дословной цитатой.</p>
+            <div class="tags"><span class="chip">RAG</span><span class="chip">compliance</span></div>
+            <span class="go">Открыть кейс →</span>
+          </a>
+          <a class="case open" href="#manuals">
+            <p class="label">2019–2026 · печать</p>
+            <h3>Инструкции и упаковка</h3>
+            <p>GoBe 3, GoBe U, весы Scale и NEEM: инструкции с нуля по спецификациям, перевод, локализация до пяти языков, тексты коробок.</p>
+            <div class="tags"><span class="chip">print</span><span class="chip">l10n</span></div>
+            <span class="go">Открыть кейс →</span>
+          </a>
+          <a class="case open" href="#app">
+            <p class="label">2018–2026 · интерфейс</p>
+            <h3>Тексты приложения</h3>
+            <p>Метрики, состояния ошибок, онбординг на пяти языках. Тексты вносил прямо в мастер-макет, а потом построил архитектуру локализации нового приложения.</p>
+            <div class="tags"><span class="chip">UX writing</span><span class="chip">l10n</span></div>
+            <span class="go">Открыть кейс →</span>
+          </a>
+          <a class="case open" href="#site">
+            <p class="label">Октябрь 2026 · локализация</p>
+            <h3>Сайт на трёх языках</h3>
+            <p>Десять страниц сайта на английском и японском за две недели. Для этого написал плагин перевода прямо в Figma с глоссарием из 217 терминов.</p>
+            <div class="tags"><span class="chip">en</span><span class="chip">ja</span><span class="chip">Figma</span></div>
+            <span class="go">Открыть кейс →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="seek">
+      <div class="side"><p class="label">Что ищу</p></div>
+      <div>
+        <h2>Работу, где правила и знания компании должны работать на масштабе</h2>
+        <ul class="seek">
+          <li><b>AI-инженер (LLM, RAG)</b><span>для контента, локализации и базы знаний</span></li>
+          <li><b>AI в локализации</b><span>конвейеры перевода, LLM-редактор, оценка качества моделью</span></li>
+          <li><b>Инженер знаний</b><span>правила, глоссарии и документация в виде, удобном для моделей</span></li>
+          <li><b>Руководитель контента</b><span>в продуктовой или hardware-компании, несколько рынков</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="foot" id="contacts">
+      <div class="contact-head">
+        <p class="label">Связаться</p>
+        <p class="who">Артём Швыряев · работаю удалённо</p>
+      </div>
+      <div class="contact-list">
+        <a class="contact" href="https://t.me/inlinguaveritas" target="_blank" rel="noopener">
+          <span class="label">Telegram</span><span class="val">@inlinguaveritas</span>
+        </a>
+        <div class="contact">
+          <span class="label">Почта</span>
+          <span class="val mailrow"><span id="mail" class="sel">inlinguaveritas@bk.ru</span><button type="button" id="copy-mail" class="copy">Скопировать</button></span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ================= CASE: NEEM ================= -->
+  <main data-view="neem" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · 2025–2026</p>
+        <h1>NEEM: все тексты нового устройства, от&nbsp;инструкции до&nbsp;экрана ошибки</h1>
+        <p class="lead">NEEM — носимый стимулятор блуждающего нерва: клипса на ухо, блок управления и раздел в приложении. Для компании это новый тип продукта и чувствительная тема: аппетит, стресс, сон. Тексты должны были научить пользоваться устройством и при этом не обещать того, что не доказано.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Роль</dt><dd>Автор текстов и локализации</dd></div>
+        <div><dt>Исходник</dt><dd>Руководство по эксплуатации от инженеров, версии 0.2–0.3.2, и паспорт устройства</dd></div>
+        <div><dt>Языки</dt><dd><span class="mono">ru_RU · en_US · zh_CN</span></dd></div>
+        <div><dt>Носители</dt><dd>Инструкция, лист быстрого старта, коробка, приложение, маркетплейсы</dd></div>
+        <div><dt>Последняя версия</dt><dd>26.11.2026</dd></div>
+      </dl>
+    </section>
+
+    <figure class="cover">
+      <img src="img/neem/manual-01.jpg" alt="Обложка инструкции пользователя NEEM" width="900" height="556">
+      <figcaption><span>Инструкция пользователя, обложка</span><span class="pg">обложка</span></figcaption>
+    </figure>
+
+    <section class="sec">
+      <div class="side"><p class="label">Что сделал</p></div>
+      <div>
+        <h2>Один человек на все тексты продукта</h2>
+        <ul class="did">
+          <li><b>Инструкция с нуля</b><span>Из инженерного руководства собрал структуру, блокинг и текст для пользователя. 28 страниц, 318 строк для перевода, около 2 400 слов на русском. Английскую версию перевёл сам.</span></li>
+          <li><b>Таблица перевода с контекстом</b><span>У каждой строки есть тип и страница: «Предупреждение · стр. 1», «Подпись к картинке · стр. 3». Логотипы, маркировку кнопок и номера страниц пометил как непереводимые. Переводчик и верстальщик видят контекст, а не голые строки.</span></li>
+          <li><b>Лист быстрого старта и коробка</b><span>Шесть шагов первого сеанса и расшифровка сигналов индикатора на одном листе. Тексты верхней и нижней части коробки, английская версия.</span></li>
+          <li><b>Экраны приложения</b><span>Онбординг, запуск сеанса, процедура, пауза, остановка, ошибки контакта и связи, батарея, история.</span></li>
+          <li><b>Продажи</b><span>Карточки для маркетплейсов и 7 статей для платных размещений.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Решения</p></div>
+      <div>
+        <h2>Три правила, которые держат тексты вместе</h2>
+        <div class="decision">
+          <div>
+            <h3>Ошибка говорит, что делать</h3>
+            <p>Человек с клипсой на ухе не будет искать ответ в инструкции. Сообщение сначала говорит, что произошло, потом что проверить. Та же ситуация разобрана в инструкции и на листе быстрого старта, где о ней сообщает индикатор.</p>
+            <blockquote>Проблема с контактом. Процедура приостановлена. Проверьте плотность прилегания электродов к уху или подключение клипсы устройству.</blockquote>
+          </div>
+          <div class="phone"><img src="img/neem/app-bad-contact.png" alt="Экран приложения: сообщение о проблеме с контактом" width="375" height="812" loading="lazy"></div>
+        </div>
+        <div class="decision">
+          <div>
+            <h3>Ожидания до первого сеанса</h3>
+            <p>Эффект стимуляции накопительный. Если не сказать об этом сразу, человек разочаруется после первого раза. Онбординг называет условия прямо.</p>
+            <blockquote>Эффект достигается только при регулярном использовании: 1–3 сеанса в день, не менее 3 месяцев подряд, разовые процедуры неэффективны.</blockquote>
+          </div>
+          <div class="phone"><img src="img/neem/app-onboarding-1.png" alt="Экран онбординга: эффект достигается только при регулярном использовании" width="375" height="796" loading="lazy"></div>
+        </div>
+        <div class="decision">
+          <div>
+            <h3>Граница обещаний одна на всех языках</h3>
+            <p>Предупреждение о том, чем устройство не является, есть в инструкции, в приложении и в каждой языковой версии инструкции. В переводе оно не смягчено.</p>
+            <blockquote>Стимулятор Healbe Neem не является медицинским изделием, не является средством профилактики, диагностики и лечения.</blockquote>
+          </div>
+          <div class="phone"><img src="img/neem/app-in-progress.png" alt="Экран процедуры с предупреждением внизу" width="375" height="852" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Печать</p></div>
+      <div>
+        <h2>Инструкция, лист быстрого старта, коробка</h2>
+        <div class="gallery">
+          <figure class="shot wide"><img src="img/neem/manual-06.jpg" alt="Страница инструкции: как работает устройство" loading="lazy"><figcaption><span>Как работает устройство</span><span class="pg">стр. 5</span></figcaption></figure>
+          <figure class="shot tall"><img src="img/neem/box-top-01.jpg" alt="Развёртка коробки NEEM, верх" loading="lazy"><figcaption><span>Коробка, развёртка</span><span class="pg">верх</span></figcaption></figure>
+          <figure class="shot tall"><img src="img/neem/app-start.png" alt="Экран запуска сеанса" loading="lazy"><figcaption><span>Запуск сеанса</span><span class="pg">app</span></figcaption></figure>
+          <figure class="shot wide"><img src="img/neem/manual-13.jpg" alt="Страница инструкции: выбор программы и сигналы индикатора" loading="lazy"><figcaption><span>Выбор программы и индикатор</span><span class="pg">стр. 12</span></figcaption></figure>
+        </div>
+        <figure class="cover" style="margin-top:14px"><img src="img/neem/mini-01.jpg" alt="Лист быстрого старта: шесть шагов и сигналы индикации" loading="lazy"><figcaption><span>Лист быстрого старта: шесть шагов и сигналы индикатора</span><span class="pg">mini manual</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Приложение</p></div>
+      <div>
+        <h2>Экраны, где текст ведёт за руку</h2>
+        <div class="phones">
+          <figure><img src="img/neem/app-onboarding-2.png" alt="Онбординг, экран 2" loading="lazy"><figcaption>Онбординг</figcaption></figure>
+          <figure><img src="img/neem/app-onboarding-3.png" alt="Онбординг, экран 3" loading="lazy"><figcaption>Онбординг</figcaption></figure>
+          <figure><img src="img/neem/app-battery-low.png" alt="Экран: низкий заряд батареи" loading="lazy"><figcaption>Низкий заряд</figcaption></figure>
+          <figure><img src="img/neem/app-congrats.png" alt="Экран завершения сеанса" loading="lazy"><figcaption>Сеанс завершён</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Итог</p></div>
+      <div>
+        <h2>Один набор текстов на всех носителях</h2>
+        <div class="result">
+          <div><b>28</b><span>страниц инструкции, написанной с нуля</span></div>
+          <div><b>318</b><span>строк для перевода, у каждой тип и страница</span></div>
+          <div><b>3</b><span>языка в одной таблице: ru_RU, en_US, zh_CN</span></div>
+        </div>
+        <p class="note">Коробка, инструкция, лист быстрого старта, приложение и карточки маркетплейсов называют программы, сигналы индикатора и ограничения одинаково. Экраны взяты из мастер-макета приложения.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CASE: PIPELINE ================= -->
+  <main data-view="pipeline" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · 2026 · AI-система</p>
+        <h1>Конвейер «пишет — проверяет»: статья по&nbsp;R&amp;D-публикации за&nbsp;$0,3 и&nbsp;15&nbsp;секунд</h1>
+        <p class="lead">R&amp;D писали сложные научные статьи о технологиях браслета. Блогу нужны были понятные статьи по ним: без хвастовства, без сравнения с конкурентами и по правилам редполитики. Копирайтер берёт за такую статью $100–150, и потом её всё равно надо сверять. Я построил систему, в которой правила компании соблюдает не автор, а сам конвейер.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Роль</dt><dd>Автор системы: архитектура, код, тесты, правила</dd></div>
+        <div><dt>Период</dt><dd>Июнь–октябрь 2026</dd></div>
+        <div><dt>Стек</dt><dd>Python, PostgreSQL + pgvector, гибридный поиск, локальные многоязычные эмбеддинги</dd></div>
+        <div><dt>Модели</dt><dd>Пишет Claude, проверяет Gemini Flash</dd></div>
+        <div><dt>Надёжность</dt><dd>500+ автотестов, 43 записанных архитектурных решения</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Схема</p></div>
+      <div>
+        <h2>Текст выходит, только если его одобрили и код, и вторая модель</h2>
+        <p class="intro">Модель плохо проверяет собственный текст. Поэтому пишет одна модель, а проверяет другая, другого производителя. Всё, что можно посчитать, проверяет код: модель такие правила «почти соблюдает», а код соблюдает всегда.</p>
+        <figure class="diagram" style="margin-inline:0">
+          <svg viewBox="0 0 966 300" role="img" aria-label="Схема конвейера: бриф, поиск, Maker, проверка кодом, Checker, черновик; при отказе текст возвращается к Maker с нарушениями">
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+              <marker id="rh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="rh" d="M0,0 L10,5 L0,10 z"/></marker>
+            </defs>
+            <g class="n"><rect x="12" y="40" width="136" height="116" rx="10"/><text class="t" x="26" y="70">Бриф</text><text class="s" x="26" y="94">и исходник</text><text class="s" x="26" y="114">бриф — это</text><text class="s" x="26" y="132">требования</text></g>
+            <g class="n"><rect x="173" y="40" width="136" height="116" rx="10"/><text class="t" x="187" y="70">Поиск</text><text class="s" x="187" y="94">по смыслу</text><text class="s" x="187" y="114">и по точным</text><text class="s" x="187" y="132">словам</text></g>
+            <g class="n ai"><rect x="334" y="40" width="136" height="116" rx="10"/><text class="t" x="348" y="70">Maker</text><text class="s" x="348" y="94">Claude пишет</text><text class="s" x="348" y="114">и сдаёт текст</text><text class="s" x="348" y="132">инструментом</text></g>
+            <g class="n code"><rect x="495" y="40" width="136" height="116" rx="10"/><text class="t" x="509" y="70">Код</text><text class="s" x="509" y="94">тире, «по три»,</text><text class="s" x="509" y="114">длина фраз, «ё»,</text><text class="s" x="509" y="132">названия</text></g>
+            <g class="n ai"><rect x="656" y="40" width="136" height="116" rx="10"/><text class="t" x="670" y="70">Checker</text><text class="s" x="670" y="94">вся редполитика,</text><text class="s" x="670" y="114">глоссарий,</text><text class="s" x="670" y="132">требования брифа</text></g>
+            <g class="n out"><rect x="817" y="40" width="136" height="116" rx="10"/><text class="t" x="831" y="70">Черновик</text><text class="s" x="831" y="94">одобрен кодом</text><text class="s" x="831" y="114">и второй</text><text class="s" x="831" y="132">моделью</text></g>
+            <path class="a" d="M148 98 H171" marker-end="url(#ah)"/>
+            <path class="a" d="M309 98 H332" marker-end="url(#ah)"/>
+            <path class="a" d="M470 98 H493" marker-end="url(#ah)"/>
+            <path class="a" d="M631 98 H654" marker-end="url(#ah)"/>
+            <path class="a" d="M792 98 H815" marker-end="url(#ah)"/>
+            <path class="r" d="M563 156 V206 H402 V160" marker-end="url(#rh)"/>
+            <path class="r" d="M724 156 V206 H563"/>
+            <text class="rl" x="412" y="228">отклонено: нарушения с цитатами возвращаются к Maker, до 3 итераций</text>
+            <g class="log"><rect x="12" y="252" width="941" height="34" rx="8"/><text class="s" x="28" y="274">Журнал прогона: все черновики, токены, стоимость, версия модели. Повторный прогон того же текста бесплатен.</text></g>
+          </svg>
+          <figcaption>Индексация знаний идёт локально: документы компании наружу не уходят. В модель уходит только то, что нужно для конкретного текста.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Решения</p></div>
+      <div>
+        <h2>Шесть решений, без которых конвейер врал бы или стоил бы дорого</h2>
+        <div class="rules">
+          <div><b>Проверяет другая модель</b><p>Пишущей модели нужно хорошо писать и держать сложные инструкции. Проверяющей — придираться, быть быстрой и дешёвой. Независимая проверка ловит больше.</p></div>
+          <div><b>Проверка по всей редполитике</b><p>Пишущая модель получает только найденное поиском, иначе каждый вызов стоил бы слишком дорого. Проверяющая видит все правила целиком: соблюдение не должно зависеть от удачного поиска.</p></div>
+          <div><b>Бриф — требования, а не тема</b><p>Каждое требование брифа проверяется наравне с правилами. «Без сравнения с конкурентами» — это правило, которое можно нарушить.</p></div>
+          <div><b>Текст сдаётся только инструментом</b><p>Обычный ответ модели не считается черновиком. Так в текст для читателя не попадают рассуждения модели и пересказ правил.</p></div>
+          <div><b>Счётные правила проверяет код</b><p>Тире, перечисления по три, длина предложений, «ё», названия устройств. Нарушение возвращается модели с цитатой из её же текста.</p></div>
+          <div><b>Сбой проверки — не нарушение</b><p>Если ответ проверяющей модели не разобрать, вызов повторяется, а потом прогон останавливается с кодом ошибки. Сбой инфраструктуры не превращается в выдуманную претензию к тексту.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">До и после</p></div>
+      <div>
+        <h2>Первая версия была годной. Вторая пишет как редактор</h2>
+        <p class="intro">Первый черновик статьи о шагомере уже можно было публиковать, но он звучал как машина: короткие рубленые фразы, тире через предложение, всё по три. Я перевёл в правила приёмы, которым учат редакторов, и перепрогнал тот же исходник.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Признак</th><th>v1</th><th>v2</th></tr></thead>
+            <tbody>
+              <tr><td>Средняя длина предложения</td><td class="num">8,2 слова</td><td class="num better">12,5 слова</td></tr>
+              <tr><td>Коротких предложений, до 6 слов</td><td class="num">21</td><td class="num better">4</td></tr>
+              <tr><td>Предложений с тире</td><td class="num">15</td><td class="num better">4</td></tr>
+              <tr><td>Перечислений по три</td><td class="num">6</td><td class="num better">1</td></tr>
+              <tr><td>Повторы одних и тех же процентов</td><td class="num">по 4 раза</td><td class="num better">по 2</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Как шло</p></div>
+      <div>
+        <h2>От задачи до публикации за две с половиной недели</h2>
+        <ol class="story">
+          <li><time>18.09</time><p>Задача: описательная статья о шагомере 2.0 по статье из R&amp;D, без конкурентов и без хвастовства.</p></li>
+          <li><time>24.09</time><p>Сначала правила, потом генератор. В редполитику добавлен раздел о сравнениях с конкурентами, а её публикация автоматизирована: пять версий за один день.</p></li>
+          <li><time>25.09</time><p>Конвейер научился принимать документы и бриф. Разбор стоимости шести прогонов: $1,09 на всё, 71% уходит на проверку. Первый черновик готов к публикации.</p></li>
+          <li><time>28.09</time><p>Генератор пишет по редакторским правилам. Статья — $0,3 и около 15 секунд. Отправлена на ревью автору исходной статьи.</p></li>
+          <li><time>05.10</time><p>Автор пересчитал одну метрику точнее и попросил убрать другую. Статья переписана и ушла в публикацию.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Итог</p></div>
+      <div>
+        <h2>Правила компании стали исполняемыми</h2>
+        <div class="result">
+          <div><b>$0,3</b><span>за статью вместо $100–150 у копирайтера</span></div>
+          <div><b>15 с</b><span>на генерацию статьи с проверкой</span></div>
+          <div><b>3</b><span>итерации максимум: пишет, проверяет, исправляет</span></div>
+        </div>
+        <p class="note">Факты по-прежнему проверяет человек: автор исходной статьи в R&amp;D. Конвейер снимает с людей стиль, правила и соответствие брифу. На том же ядре потом сделан <a href="#audit">аудит всех новостей сайта</a>: 63 текста за $2,15.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CASE: AUDIT ================= -->
+  <main data-view="audit" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · ноябрь 2026 · AI-система</p>
+        <h1>Аудит контента: пять лет новостей сайта проверены за&nbsp;$2,15</h1>
+        <p class="lead">За пять лет в разделе новостей накопилось 63 текста от разных авторов. Никто не знал, сколько в них ошибок, сравнений с конкурентами и обещаний, которых нет в документации. Вручную такая проверка — недели работы редактора. Я сделал аудит, который читает всё, сверяет утверждения о продуктах с документацией и раскладывает находки от самых опасных для бренда до мелочей.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Роль</dt><dd>Автор системы и правил проверки</dd></div>
+        <div><dt>Объём</dt><dd>63 новости за 2021–2026 годы, 11 154 слова</dd></div>
+        <div><dt>Источники</dt><dd>Редполитика и 15 страниц продуктовой документации</dd></div>
+        <div><dt>Стоимость</dt><dd>$2,15 и 16 запросов к модели. Повторный прогон без изменений бесплатен</dd></div>
+        <div><dt>Отчёт</dt><dd>HTML и PDF, у каждой находки ссылка на текст</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Отчёт</p></div>
+      <div>
+        <h2>Сначала то, что может ударить по репутации</h2>
+        <p class="intro">Руководителю не нужен список из 171 замечания. Ему нужно знать, что исправить сегодня. Поэтому отчёт начинается с цифр и уровней серьёзности, а внутри уровня самые частые правила стоят сверху.</p>
+        <div class="report" role="group" aria-label="Сводка отчёта аудита">
+          <div class="rh"><b>Аудит новостей</b><span class="mono">healbe.ru · 20.11.2026</span></div>
+          <div class="kpis">
+            <div><b>63</b><span>текста проверено</span></div>
+            <div><b>171</b><span>нарушение найдено</span></div>
+            <div><b>104</b><span>критичных, в 54 текстах из 63</span></div>
+            <div><b>13</b><span>фактов расходятся с документацией</span></div>
+          </div>
+          <div class="sev">
+            <span class="label">Нарушения по серьёзности</span>
+            <div class="bar" aria-hidden="true"><i class="c1" style="flex:104"></i><i class="c2" style="flex:43"></i><i class="c3" style="flex:5"></i><i class="c4" style="flex:19"></i></div>
+            <div class="legend"><span><i class="c1"></i>Критично · 104</span><span><i class="c2"></i>Заметно · 43</span><span><i class="c3"></i>Оформление · 5</span><span><i class="c4"></i>Минорно · 19</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Находки</p></div>
+      <div>
+        <h2>Нет цитаты — нет находки</h2>
+        <p class="intro">Модель любит находить нарушения, которых нет. Поэтому у каждой находки есть дословная цитата из текста, и код проверяет, что цитата там действительно есть. Если её нет, находка отбрасывается. Метка показывает, кто нашёл нарушение: код по точному правилу или модель.</p>
+        <div class="finds">
+          <div class="find">
+            <div class="meta"><span class="src code">код</span><span class="lvl">Критично · стоп-лист</span></div>
+            <q>…умного браслета GoBe U, нейростимулятора NEEM и весов HEALBE Scale.</q>
+            <p>NEEM называется строго стимулятором. Слово «нейростимулятор» звучит как медицинское изделие, а NEEM им не является.</p>
+          </div>
+          <div class="find">
+            <div class="meta"><span class="src agent">модель</span><span class="lvl">Критично · сравнения и оценки</span></div>
+            <q>статус компании как лидера в нише</q>
+            <p>Оценочное слово «лидер» запрещено редполитикой. Преимущество нужно доказывать фактами и цифрами.</p>
+          </div>
+          <div class="find">
+            <div class="meta"><span class="src code">код</span><span class="lvl">Критично · сравнения с конкурентами</span></div>
+            <q>…U в сравнении с популярным трекером [название конкурента]</q>
+            <p>Конкурентов не называем: показываем собственный результат числами. Название бренда здесь скрыто мной, в отчёте цитата полная.</p>
+          </div>
+          <div class="find">
+            <div class="meta"><span class="src agent">модель</span><span class="lvl">Критично · ошибки языка</span></div>
+            <q>как изменилось приложение HEALBE читайте</q>
+            <p>Нужна запятая, которая закрывает придаточное: «как изменилось приложение HEALBE, читайте».</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Сверка фактов</p></div>
+      <div>
+        <h2>55 утверждений о продуктах сверены с документацией</h2>
+        <p class="intro">Аудит отмечает утверждения, которым нужен источник, и ищет подтверждение в справке поддержки, описаниях ограничений устройств и других продуктовых документах. Например, в одной новости устройству приписан измеримый эффект на сон, а в документации клинических исследований сна нет.</p>
+        <div class="result">
+          <div><b>13</b><span>расходятся с документацией</span></div>
+          <div><b>38</b><span>в документации не описаны вообще</span></div>
+          <div><b>15</b><span>страниц документации в сверке</span></div>
+        </div>
+        <p class="note">Расхождение не всегда значит, что ошибся текст. Аудит показал и то, что документы внутри компании противоречат друг другу: в одном месте точность устройства 89%, в другом «до 90%». Отчёт говорит «тексты и документы говорят разное», а решение остаётся за продуктом.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Границы</p></div>
+      <div>
+        <h2>Отчёт честно говорит, чего он не умеет</h2>
+        <div class="rules">
+          <div><b>Сверяется только замеченное</b><p>Факт, который модель не пометила как требующий источника, на сверку не попадает.</p></div>
+          <div><b>Документы тоже устаревают</b><p>Новость 2024 года могла быть верной на тот момент. У каждой находки стоит дата текста.</p></div>
+          <div><b>Находка модели — предложение</b><p>Модель иногда спорит с допустимыми вариантами. Редактор читает её находки как совет, а находки кода — как факт.</p></div>
+          <div><b>Картинки не проверяются</b><p>Изображения, видео и подписи к ним остаются за человеком.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Ещё применение</p></div>
+      <div>
+        <h2>Та же проверка перед локализацией: 2 часа вместо 40–60</h2>
+        <p class="intro">Перед переводом 11 статей для англоязычного и японского сайтов их нужно было сверить с актуальными спецификациями продукта. Вручную это 40–60 часов. С поиском по документации и проверкой — 2 часа.</p>
+        <div class="result">
+          <div><b>3</b><span>типа расхождений найдено в 5 статьях</span></div>
+          <div><b>9</b><span>правок подготовлено, продукт подтвердил</span></div>
+          <div><b>6</b><span>статей на английском выпущено</span></div>
+        </div>
+        <p class="note">По дороге ускорил переранжирование результатов поиска на видеокарте: с 20 минут до 30 секунд на прогон.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CASE: MANUALS ================= -->
+  <main data-view="manuals" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · 2019–2026 · печать и локализация</p>
+        <h1>Четыре инструкции с&nbsp;нуля и&nbsp;вся упаковка</h1>
+        <p class="lead">У устройства первый разговор с человеком случается не в приложении, а на коробке и в инструкции. За восемь лет я написал инструкции к четырём устройствам HEALBE по продуктовым спецификациям и документам инженеров и производителей. Английские версии перевёл сам, локализацию на остальные языки вёл до печати. Тексты коробок тоже мои.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Устройства</dt><dd>Браслеты GoBe 3 и GoBe U, весы HEALBE Scale, стимулятор NEEM</dd></div>
+        <div><dt>Исходники</dt><dd>Спецификации, руководства инженеров, документы производителя</dd></div>
+        <div><dt>Сам</dt><dd>Структура, русский текст, английский перевод</dd></div>
+        <div><dt>Вёл</dt><dd>Локализацию на японский, китайский и хинди: задачи, подрядчики, сверка с макетом</dd></div>
+        <div><dt>Упаковка</dt><dd>Тексты коробок, регуляторная информация, стикеры</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Метод</p></div>
+      <div>
+        <h2>Как из инженерного документа получается инструкция</h2>
+        <ol class="steps">
+          <li><b>Источник</b><span>Спецификация, руководство инженеров или инструкция производителя. Вопросы к разработчикам там, где документ молчит.</span></li>
+          <li><b>Сценарий</b><span>Что человек делает в первые десять минут: распаковал, зарядил, надел, подключил. Структура идёт от действий, а не от устройства.</span></li>
+          <li><b>Русский текст</b><span>Короткие шаги, сигналы устройства с расшифровкой, ограничения без смягчений.</span></li>
+          <li><b>Английский</b><span>Перевожу сам, чтобы он стал эталоном для остальных языков.</span></li>
+          <li><b>Таблица для перевода</b><span>Строки с типом и страницей, непереводимое помечено. Переводчик видит контекст.</span></li>
+          <li><b>Сверка</b><span>Макет, коробка, приложение и регуляторная информация называют одно и то же одинаково.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Устройства</p></div>
+      <div>
+        <h2>От браслета 2019 года до стимулятора 2026-го</h2>
+        <ol class="devices">
+          <li class="device">
+            <div class="when"><b>GoBe 3</b><span>2019–2020</span></div>
+            <div>
+              <p>Умный браслет, который считает усвоенные калории и водный баланс. Инструкция на 18 страниц: устройство и компоненты, первая зарядка, жесты управления, экраны режимов, уход. Первая версия вышла в сентябре 2019 года, вторая — в марте 2020-го. Для GoBe 3 я написал почти все сопроводительные материалы.</p>
+              <div class="langs"><span class="chip">ru</span><span class="chip">en</span><span class="chip">ja</span><span class="chip">zh-CN</span></div>
+              <div class="pics">
+                <figure><img src="img/manuals/gobe3-ru-p2.jpg" alt="Разворот инструкции GoBe 3 на русском: что такое GoBe 3, устройство и компоненты" loading="lazy"><figcaption><span>Русская версия</span><span class="pg">стр. 2–3</span></figcaption></figure>
+                <figure><img src="img/manuals/gobe3-jp-p2.jpg" alt="Тот же разворот инструкции GoBe 3 на японском" loading="lazy"><figcaption><span>Тот же разворот на японском</span><span class="pg">стр. 2–3</span></figcaption></figure>
+              </div>
+            </div>
+          </li>
+          <li class="device">
+            <div class="when"><b>GoBe U</b><span>2025</span></div>
+            <div>
+              <p>Новое поколение браслета. Одна печатная книга на 84 страницы и пять языков, включая хинди. Отдельно: тексты коробки, спецификация упаковки, регуляторная информация для стикера, коробки и инструкции, японская гарантия.</p>
+              <div class="langs"><span class="chip">en</span><span class="chip">ru</span><span class="chip">zh-CN</span><span class="chip">ja</span><span class="chip">hi</span></div>
+              <div class="pics">
+                <figure><img src="img/manuals/gobeu-en-cover.jpg" alt="Обложка инструкции GoBe U на английском" loading="lazy"><figcaption><span>Обложка английской части</span><span class="pg">en</span></figcaption></figure>
+                <figure><img src="img/manuals/gobeu-ja-cover.jpg" alt="Обложка японской части инструкции GoBe U" loading="lazy"><figcaption><span>Обложка японской части</span><span class="pg">ja</span></figcaption></figure>
+                <figure class="full"><img src="img/manuals/gobeu-p9.jpg" alt="Печатный лист инструкции GoBe U: страница на хинди и страница на английском" loading="lazy"><figcaption><span>Печатный лист: хинди и английский рядом</span><span class="pg">стр. 76 и 9</span></figcaption></figure>
+              </div>
+            </div>
+          </li>
+          <li class="device">
+            <div class="when"><b>HEALBE Scale</b><span>2024–2025</span></div>
+            <div>
+              <p>Умные весы от стороннего производителя. На входе был его однолистовой мануал на английском и китайском. На выходе — инструкция HEALBE и коробка, где первый запуск уложен в пять шагов с QR-кодами, а полная инструкция и гарантия вынесены на сайт. Английскую и японскую версии лендинга, магазина и инструкции делали с агентством.</p>
+              <div class="langs"><span class="chip">ru</span><span class="chip">en</span><span class="chip">ja</span></div>
+              <div class="pics">
+                <figure><img src="img/manuals/scale-ailink-source.jpg" alt="Исходный мануал производителя весов на английском и китайском" loading="lazy"><figcaption><span>Было: мануал производителя</span><span class="pg">en / zh</span></figcaption></figure>
+                <figure><img src="img/manuals/scale-box-white.jpg" alt="Развёртка коробки HEALBE Scale с блоком «Первый запуск»" loading="lazy"><figcaption><span>Стало: коробка с первым запуском</span><span class="pg">ru</span></figcaption></figure>
+              </div>
+            </div>
+          </li>
+          <li class="device">
+            <div class="when"><b>NEEM</b><span>2025–2026</span></div>
+            <div>
+              <p>Носимый стимулятор блуждающего нерва. Инструкция на 28 страниц из инженерного руководства, лист быстрого старта, коробка, экраны приложения. Последняя версия — 26 ноября 2026 года.</p>
+              <div class="langs"><span class="chip">ru</span><span class="chip">en</span><span class="chip">zh-CN</span></div>
+              <p style="margin-top:14px"><a href="#neem">Подробно в кейсе NEEM →</a></p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Итог</p></div>
+      <div>
+        <h2>Четыре устройства, один голос на всех языках</h2>
+        <div class="result">
+          <div><b>4</b><span>инструкции с нуля: GoBe 3, GoBe U, Scale, NEEM</span></div>
+          <div><b>5</b><span>языков в самой большой книге, GoBe U</span></div>
+          <div><b>7</b><span>лет между первой и последней инструкцией</span></div>
+        </div>
+        <p class="note">За эти годы инструкции стали короче на первом шаге и честнее в ограничениях. У GoBe 3 всё было в книге. У весов первый запуск переехал на коробку, полная инструкция — на сайт. У NEEM появился отдельный лист быстрого старта.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CASE: APP ================= -->
+  <main data-view="app" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · 2018–2026 · интерфейс</p>
+        <h1>Тексты приложения: от&nbsp;обрезанных строк до&nbsp;архитектуры локализации</h1>
+        <p class="lead">Приложение HEALBE показывает человеку калории, пульс, сон, стресс и водный баланс по данным браслета. Данные бывают неполными, нормы зависят от человека, а ошибка в формулировке звучит как медицинский совет. Продакты давали спецификации, а я вносил тексты прямо в слой конечного приложения в мастер-макете: так, чтобы они отвечали требованиям и были понятны человеку.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Платформы</dt><dd>iOS, Android, новое приложение на React</dd></div>
+        <div><dt>Языки</dt><dd><span class="mono">ru · en · ja · zh-CN · zh-TW</span></dd></div>
+        <div><dt>Где работал</dt><dd>В мастер-макете приложения в Figma, в слое, который уходит в разработку</dd></div>
+        <div><dt>Разделы</dt><dd>Метрики, онбординг, уведомления, экосистема устройств, настройки, шкалы весов</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Решения</p></div>
+      <div>
+        <h2>Текст объясняет данные, а не только называет их</h2>
+        <div class="decision">
+          <div>
+            <h3>Неполные данные объясняют сами себя</h3>
+            <p>Браслет сняли, и конец сна не определился. Вместо пустого графика или молчания экран говорит, что случилось, почему и что это значит для цифр.</p>
+            <blockquote lang="en">Could not detect the end of the sleep. You wore your GoBe for only 16 hours. The data may be incomplete.</blockquote>
+          </div>
+          <div class="phone"><img src="img/app/sleep-error.png" alt="Экран сна с сообщением о неполных данных" width="375" height="1156" loading="lazy"></div>
+        </div>
+        <div class="decision">
+          <div>
+            <h3>Состояние словами, а не только числом</h3>
+            <p>«−300 мл» мало что говорит. Рядом с цифрой стоит состояние и его направление: уровень низкий и продолжает падать. Те же слова работают на главном экране, где места на цифры нет.</p>
+            <blockquote lang="en">Hydration — Low, level goes down. Deficit −300 ml.</blockquote>
+          </div>
+          <div class="phone"><img src="img/app/hydration-low.png" alt="Экран водного баланса: уровень низкий и снижается" width="375" height="891" loading="lazy"></div>
+        </div>
+        <div class="decision">
+          <div>
+            <h3>Шкалы норм с проверкой медиков</h3>
+            <p>Для весов я написал тексты к шкалам: что значит отклонение и что с ним делать. Каждую формулировку проверили с медицинской точки зрения до релиза. На макете видны рабочие строки на двух языках.</p>
+            <blockquote>У вас повышенный уровень жировой массы. Это может быть связано с нездоровым питанием, малоподвижным образом жизни и нарушением метаболизма.</blockquote>
+          </div>
+          <div class="phone"><img src="img/app/weight-fat.png" alt="Экран весов: жировая масса, шкала нормы и пояснение" width="375" height="1413" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Экраны</p></div>
+      <div>
+        <h2>Вышедшие разделы в тёмной теме</h2>
+        <div class="phones">
+          <figure><img src="img/app/dashboard.png" alt="Главный экран с метриками" loading="lazy"><figcaption>Главный экран</figcaption></figure>
+          <figure><img src="img/app/energy.png" alt="Экран энергобаланса" loading="lazy"><figcaption>Энергобаланс</figcaption></figure>
+          <figure><img src="img/app/stress.png" alt="Экран стресса" loading="lazy"><figcaption>Стресс</figcaption></figure>
+          <figure><img src="img/app/sleep-candidate.png" alt="Экран подтверждения сна" loading="lazy"><figcaption>Подтверждение сна</figcaption></figure>
+        </div>
+        <figure class="cover" style="margin-top:14px"><img src="img/app/onboarding-overview.jpg" alt="Страница онбординга в мастер-макете приложения" loading="lazy"><figcaption><span>Онбординг в мастер-макете: все экраны и состояния</span><span class="pg">Released</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Как менялось</p></div>
+      <div>
+        <h2>Восемь лет одного приложения</h2>
+        <ol class="story">
+          <li><time>2018–2019</time><p>Правил обрезанные и нелокализуемые строки на пяти языках. Перенёс захардкоженные строки и даты в ресурсы локализации. Написал стайлгайд и глоссарий, ввёл проверку макета на локализуемость до разработки.</p></li>
+          <li><time>2020–2021</time><p>Свёл строки Android и iOS: около 94% новой версии Android закрыто готовыми переводами из iOS, без нового перевода.</p></li>
+          <li><time>2023</time><p>Онбординг 2.0: разделил его по стадиям знакомства с продуктом и предложил подсказки вместо полноэкранных экранов.</p></li>
+          <li><time>2024–2026</time><p>Экосистема устройств: экран, где браслет, весы и NEEM живут вместе, на пяти языках. Настройки и профиль, шкалы весов, триггерные письма с локализацией на японский и китайский.</p></li>
+          <li><time>2026</time><p>Архитектура локализации нового приложения и передача её команде.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Архитектура</p></div>
+      <div>
+        <h2>В новом приложении текст живёт не в коде</h2>
+        <p class="intro">Раньше строку меняли через разработчика и релиз. В новом приложении на React я заложил путь, при котором текст правят без программиста, а переводчик видит каждую строку в контексте.</p>
+        <div class="flow" aria-label="Путь строки от макета до приложения">
+          <div class="node"><b>Макет</b><span>Текст в слое конечного экрана</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>Ключ</b><span>В коде ключ, а не текст</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>Crowdin</b><span>Перевод и проверка по глоссарию</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>CMS</b><span>Доставка строк в приложение</span></div>
+        </div>
+        <div class="result">
+          <div><b>1 230</b><span>ключей в корпусе строк</span></div>
+          <div><b>4</b><span>локали в новом приложении</span></div>
+          <div><b>5</b><span>языков в старом приложении</span></div>
+        </div>
+        <p class="note">Конвейер строк описан в базе знаний компании и передан команде вместе с финальными пакетами строк.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CASE: SITE ================= -->
+  <main data-view="site" hidden>
+    <a class="back" href="#">← Все работы</a>
+    <section class="chero">
+      <div>
+        <p class="label">Кейс · октябрь 2026 · локализация</p>
+        <h1>Сайт на трёх языках за&nbsp;две недели и&nbsp;плагин, который это ускорил</h1>
+        <p class="lead">Компания переносила международный сайт. Нужно было перевести десять страниц российского сайта на английский и японский: главную, страницы устройств, приложение, «О компании», магазин и оформление заказа. Макеты в Figma устарели, тексты надо было брать с живого сайта, а страниц магазина для части товаров не было вовсе.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Роль</dt><dd>Подготовка макетов, английская версия, плагин, координация японской версии</dd></div>
+        <div><dt>Срок</dt><dd>6–20 октября 2026</dd></div>
+        <div><dt>Объём</dt><dd>10 страниц, включая магазин и оформление заказа</dd></div>
+        <div><dt>Языки</dt><dd><span class="mono">ru_RU → en_US · ja_JP</span></dd></div>
+        <div><dt>Японский</dt><dd>Переводчик японского, параллельно со мной в том же файле</dd></div>
+      </dl>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Подготовка</p></div>
+      <div>
+        <h2>Сначала навести порядок в исходнике, потом переводить</h2>
+        <div class="split">
+          <div>
+            <ol class="story">
+              <li><time>8.10</time><p>Бриф с переводчиком японского. Перебрал весь UI kit: убрал лишнее и неактуальное, сверил русские тексты с живым сайтом на всех страницах.</p></li>
+              <li><time>8–9.10</time><p>С нуля собрал страницы магазина для GoBe U, весов и набора: макетов для них не было.</p></li>
+              <li><time>9.10</time><p>Разметил скоуп. Красным закрыто то, что не переводится по постановке. Отдельными блоками помечены тексты, для которых нужны юристы или местный сервис.</p></li>
+              <li><time>9–20.10</time><p>Перевод: я на английский, переводчик на японский, параллельно в одном файле. Потом вычитка.</p></li>
+            </ol>
+          </div>
+          <figure><img src="img/site/home-en.jpg" alt="Главная страница в макете: красным закрыты блоки вне перевода" loading="lazy"><figcaption>Главная: красным — блоки вне перевода</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Плагин</p></div>
+      <div>
+        <h2>Перевод прямо в макете, без копирования строк</h2>
+        <p class="intro">Раньше строки вынимали из макета вручную, переводили отдельно и вставляли обратно. Я написал плагин для Figma: выделяешь фрейм, выбираешь язык и получаешь переведённый макет, где каждая строка на своём месте.</p>
+        <div class="flow" aria-label="Как плагин переводит фрейм">
+          <div class="node"><b>Фрейм</b><span>Выбор области со счётчиком текстовых слоёв</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>Защита</b><span>Плейсхолдеры, числа, проценты и время прячутся</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>Глоссарий</b><span>217 терминов HEALBE подставляются, а не переводятся</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>DeepL</b><span>Через свой ретранслятор, 40 строк за запрос</span></div>
+          <span class="arr" aria-hidden="true">→</span>
+          <div class="node"><b>Макет</b><span>Перевод на месте, оригинал хранится в слое</span></div>
+        </div>
+        <div class="rules">
+          <div><b>Плейсхолдеры не ломаются</b><p>Строки вроде <span class="mono">%1$@</span> или <span class="mono">{n}</span> прячутся на время перевода и возвращаются на место. Без этого любой движок их портит, и строка перестаёт работать.</p></div>
+          <div><b>Термины из глоссария</b><p>«Умный браслет» всегда становится smartband. Машина не выбирает синоним сама.</p></div>
+          <div><b>Откат в любой момент</b><p>Исходный текст хранится в слое, вернуть его можно даже после закрытия файла. Есть режим просмотра, в котором макет не меняется.</p></div>
+          <div><b>Каждый со своим ключом</b><p>Браузер не может обратиться к DeepL напрямую, поэтому я поднял бесплатный ретранслятор. Ключ API вводит каждый переводчик, общий ключ раздавать не нужно.</p></div>
+        </div>
+        <p class="note">Плагин — архив на 16 КБ из трёх файлов с инструкцией. Установка занимает около двух минут, без терминала и Node.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="side"><p class="label">Результат</p></div>
+      <div>
+        <h2>Одна страница на трёх языках</h2>
+        <div class="trio">
+          <figure><img src="img/site/gobeu-ru.jpg" alt="Страница GoBe U на русском" loading="lazy"><figcaption><span>Исходник</span><span class="pg">ru_RU</span></figcaption></figure>
+          <figure><img src="img/site/gobeu-en.jpg" alt="Страница GoBe U на английском" loading="lazy"><figcaption><span>Мой перевод</span><span class="pg">en_US</span></figcaption></figure>
+          <figure><img src="img/site/gobeu-ja.jpg" alt="Страница GoBe U на японском" loading="lazy"><figcaption><span>Японская версия</span><span class="pg">ja_JP</span></figcaption></figure>
+        </div>
+        <div class="result">
+          <div><b>10</b><span>страниц в скоупе, включая магазин</span></div>
+          <div><b>2</b><span>недели от постановки до вычитанного перевода</span></div>
+          <div><b>217</b><span>терминов глоссария в плагине</span></div>
+        </div>
+        <p class="note">Макет сдан как требование к текстам, а не к дизайну: где-то убраны повторы, у части блоков другой вид. Японский рынок я вёл и раньше: отдельный сайт, Amazon в Японии, выбор агентства по цене, срокам и второй вычитке.</p>
+        <a class="back" href="#">← Все работы</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function(){
+  var views = document.querySelectorAll('[data-view]');
+  var homeAnchors = ['path','cases','seek','contacts'];
+  function route(){
+    var h = (location.hash || '').slice(1);
+    var cases = ['neem','pipeline','audit','manuals','app','site'];
+    var target = cases.indexOf(h) > -1 ? h : 'home';
+    views.forEach(function(v){ v.hidden = v.getAttribute('data-view') !== target; });
+    if (target !== 'home') { window.scrollTo(0,0); return; }
+    if (homeAnchors.indexOf(h) > -1) {
+      var el = document.getElementById(h);
+      if (el) el.scrollIntoView();
+    } else { window.scrollTo(0,0); }
+  }
+  window.addEventListener('hashchange', route);
+  route();
+  var btn = document.getElementById('copy-mail');
+  if (btn) btn.addEventListener('click', function(){
+    var text = document.getElementById('mail').textContent;
+    function selectIt(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Выделено'; }
+    try {
+      navigator.clipboard.writeText(text).then(function(){ btn.textContent='Скопировано'; setTimeout(function(){btn.textContent='Скопировать';},1800); }, selectIt);
+    } catch(e){ selectIt(); }
+  });
+})();
+</script>
+
+</body>
+</html>
